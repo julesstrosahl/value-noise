@@ -2,7 +2,7 @@
 const lerp = (a, b, t) => a + (b - a) * t;
 const fract = (x) => x % 1;
 
-// Currently can not be changed
+// Currently can not be changed after grid is populated
 const vnoiseGridDims = 3;
 
 const vnoiseGridSizes = Array(vnoiseGridDims).fill(0);
@@ -80,36 +80,4 @@ function vnoise(...coords) {
     coords.push(0);
   }
   return sampleGrid(coords);
-}
-
-const gridSize = 10;
-const noiseScale = 0.005;
-const timeScale = 0.05;
-const maxTime = 6000;
-let time = 0;
-
-function setup() {
-  createCanvas(innerWidth, innerHeight);
-  noStroke();
-  colorMode(HSB);
-}
-
-function draw() {
-  time += 1;
-  if (time >= maxTime) {
-    resetLastDim(floor(time * timeScale));
-    time %= maxTime;
-  }
-  const scaledTime = time * timeScale;
-
-  for (let x = 0; x < width; x += gridSize) {
-    for (let y = 0; y < height; y += gridSize) {
-      fill(
-        floor(vnoise(x * noiseScale, y * noiseScale, scaledTime) * 360),
-        75,
-        75
-      );
-      square(x, y, gridSize);
-    }
-  }
 }
